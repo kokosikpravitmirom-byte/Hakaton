@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FESTIVAL HUB — Хакатон</title>
+<style>
+:root{
+  --bg:#0b1020;--panel:#131b31;--panel2:#18233d;--text:#f4f6ff;--muted:#aab5d0;
+  --line:rgba(255,255,255,.12);--accent:#8b7cff;--cyan:#54d6df;--pink:#ff7eb6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:
+radial-gradient(circle at 85% 5%,rgba(139,124,255,.16),transparent 28%),
+radial-gradient(circle at 5% 35%,rgba(84,214,223,.10),transparent 25%);z-index:-1}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+header{padding:26px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-weight:900;letter-spacing:.16em;font-size:14px}
+.tag{color:var(--cyan);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.hero{padding:76px 0 64px;min-height:470px;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center}
+h1{font-size:clamp(48px,8vw,92px);line-height:.96;letter-spacing:-.065em;margin:16px 0 24px}
+h1 span{color:var(--accent)}
+.lead{font-size:20px;color:#d4dbef;max-width:680px}
+.pill{display:inline-flex;align-items:center;border:1px solid rgba(84,214,223,.4);color:var(--cyan);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hero-card{background:linear-gradient(145deg,rgba(139,124,255,.22),rgba(84,214,223,.08));border:1px solid var(--line);border-radius:26px;padding:28px;transform:rotate(2deg)}
+.hero-card .big{font-size:64px;font-weight:900;line-height:1;color:var(--cyan)}
+.hero-card p{color:var(--muted);margin-bottom:0}
+section{padding:54px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--cyan);font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.04em;margin:10px 0 22px}
+h3{font-size:20px;margin:0 0 10px}
+p{margin:8px 0;color:#d4dbef}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:rgba(19,27,49,.88);border:1px solid var(--line);border-radius:18px;padding:23px}
+.card p:last-child{margin-bottom:0}
+.num{font-size:13px;color:var(--cyan);font-weight:800;letter-spacing:.12em;margin-bottom:12px}
+ul{padding-left:22px;margin:10px 0;color:#d4dbef}
+li{padding:4px 0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.panel.alt{background:var(--panel2)}
+.label{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);font-weight:800;margin-bottom:10px}
+.notice{border-left:3px solid var(--cyan);background:rgba(84,214,223,.07);padding:18px 22px;border-radius:0 14px 14px 0;margin-top:22px}
+.notice strong{color:white}
+.rule{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule b{color:var(--cyan);font-size:18px;min-width:28px}
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+footer strong{display:block;color:var(--text);font-size:24px;margin-bottom:8px}
+@media(max-width:760px){.hero-grid,.grid,.columns{grid-template-columns:1fr}.hero{padding:55px 0}.hero-card{transform:none}.wrap{width:min(100% - 32px,1120px)}}
+@media print{
+ body{background:#fff;color:#111}
+ body:before{display:none}
+ header,section,footer{border-color:#ddd}
+ .hero-card,.card,.panel{background:#f5f6fa;color:#111;border-color:#ddd}
+ p,ul,.muted{color:#333}
+ .lead{color:#222}
+ h1 span,.eyebrow,.num,.tag,.rule b{color:#5144c8}
+ .pill{color:#24666b;border-color:#24666b}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="logo">WEB / HACKATHON</div>
+    <div class="tag">Техническое задание участникам</div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">Командный хакатон · Web development</span>
+        <h1>FESTIVAL<br><span>HUB</span></h1>
+        <p class="lead">Разработайте полноценную веб-платформу для городского фестиваля: от афиши и регистрации посетителей до управления мероприятиями и заявками.</p>
+      </div>
+      <div class="hero-card">
+        <div class="tag">Ваша миссия</div>
+        <div class="big">01—∞</div>
+        <h3>От идеи до работающего продукта</h3>
+        <p>Не просто нарисовать интерфейс. Создать систему, в которой страницы, данные и действия действительно связаны между собой.</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">01 / Контекст проекта</div>
+      <h2>Вы — команда веб-разработчиков</h2>
+      <p>К вам обратились организаторы ежегодного городского фестиваля. Сейчас они публикуют информацию о событиях в разных местах, принимают заявки вручную и отдельно ведут списки участников. Из-за этого возникают ошибки, повторные записи и путаница с количеством свободных мест.</p>
+      <p><strong>Ваша задача — разработать единую веб-платформу FESTIVAL HUB</strong>, которая объединит каталог мероприятий, регистрацию посетителей и инструменты организаторов.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">02 / Пользовательская часть</div>
+      <h2>Что должно быть на сайте</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="num">01 — ГЛАВНАЯ</div>
+          <h3>Главная страница</h3>
+          <ul>
+            <li>Название и описание фестиваля.</li>
+            <li>Анонсы и ближайшие мероприятия.</li>
+            <li>Понятная навигация по сайту.</li>
+            <li>Кнопки перехода к программе и регистрации.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="num">02 — КАТАЛОГ</div>
+          <h3>Каталог мероприятий</h3>
+          <ul>
+            <li>Список всех доступных мероприятий.</li>
+            <li>Поиск по названию.</li>
+            <li>Фильтрация по категориям и датам.</li>
+            <li>Сортировка списка.</li>
+            <li>Отдельная страница каждого мероприятия.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="num">03 — АККАУНТ</div>
+          <h3>Регистрация и личный кабинет</h3>
+          <ul>
+            <li>Регистрация нового пользователя.</li>
+            <li>Вход в существующий аккаунт.</li>
+            <li>Просмотр личных данных.</li>
+            <li>Список мероприятий, на которые записан пользователь.</li>
+            <li>Возможность отменить запись.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="num">04 — ЗАПИСЬ</div>
+          <h3>Запись на мероприятие</h3>
+          <ul>
+            <li>Запись авторизованного пользователя.</li>
+            <li>Отображение количества свободных мест.</li>
+            <li>Запрет повторной записи на одно мероприятие.</li>
+            <li>Запрет записи, если свободных мест не осталось.</li>
+            <li>Подтверждение успешной записи или понятное сообщение об ошибке.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">03 / Панель организатора</div>
+      <h2>Административная часть</h2>
+      <p class="muted">Организаторы должны самостоятельно управлять содержимым платформы, не редактируя исходный код.</p>
+      <div class="panel">
+        <div class="columns">
+          <div>
+            <span class="label">Управление мероприятиями</span>
+            <ul>
+              <li>Просмотр списка мероприятий.</li>
+              <li>Создание нового мероприятия.</li>
+              <li>Редактирование существующего.</li>
+              <li>Удаление мероприятия.</li>
+              <li>Изменение количества доступных мест.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="label">Управление участниками</span>
+            <ul>
+              <li>Просмотр заявок на мероприятия.</li>
+              <li>Просмотр информации об участниках.</li>
+              <li>Поиск по имени или названию мероприятия.</li>
+              <li>Фильтрация заявок.</li>
+              <li>Просмотр общего количества записавшихся.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="notice"><strong>Важно:</strong> административная панель должна быть доступна только пользователю с ролью администратора. Скрыть ссылку на неё в меню недостаточно — доступ необходимо проверять на сервере.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">04 / Серверная логика</div>
+      <h2>Сайт должен действительно работать</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Обработка данных</h3>
+          <ul>
+            <li>Использовать PHP для обработки запросов.</li>
+            <li>Сохранять данные пользователей и мероприятий.</li>
+            <li>Обеспечить добавление, изменение и удаление данных.</li>
+            <li>Связать записи пользователей с мероприятиями.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Проверки и безопасность</h3>
+          <ul>
+            <li>Проверять данные форм на сервере.</li>
+            <li>Проверять авторизацию и права доступа.</li>
+            <li>Безопасно хранить пароли.</li>
+            <li>Не допускать повторных заявок.</li>
+            <li>Корректно обрабатывать ошибки.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">05 / Требования к качеству</div>
+      <h2>Не только функциональность</h2>
+      <div class="columns">
+        <div class="panel">
+          <span class="label">Дизайн и удобство</span>
+          <ul>
+            <li>Современный и целостный визуальный стиль.</li>
+            <li>Единое оформление всех страниц.</li>
+            <li>Адаптация под телефон, планшет и компьютер.</li>
+            <li>Понятные сообщения об успехе и ошибках.</li>
+            <li>Состояния загрузки и отсутствия данных.</li>
+          </ul>
+        </div>
+        <div class="panel alt">
+          <span class="label">Качество реализации</span>
+          <ul>
+            <li>Структурированный и понятный код.</li>
+            <li>Отсутствие неработающих кнопок и ссылок.</li>
+            <li>Корректная работа пользовательских сценариев.</li>
+            <li>Отсутствие критических ошибок в консоли.</li>
+            <li>Возможность запустить проект на другом компьютере по инструкции.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">06 / Технологические ограничения</div>
+      <h2>Инструменты и правила</h2>
+      <div class="panel">
+        <div class="rule"><b>01</b><div><strong>Основной стек</strong><br><span class="muted">HTML, CSS, JavaScript, PHP.</span></div></div>
+        <div class="rule"><b>02</b><div><strong>Нейросети разрешены</strong><br><span class="muted">Можно использовать бесплатные версии ИИ для генерации кода, поиска ошибок, объяснений и улучшения проекта.</span></div></div>
+        <div class="rule"><b>03</b><div><strong>Платные инструменты запрещены</strong><br><span class="muted">Нельзя использовать платные подписки, платные API и платные сервисы генерации.</span></div></div>
+        <div class="rule"><b>04</b><div><strong>Готовые сайты запрещены</strong><br><span class="muted">Нельзя скачивать чужой готовый проект или шаблон целого сайта и выдавать его за свою разработку. Отдельные библиотеки и UI-компоненты использовать можно.</span></div></div>
+        <div class="rule"><b>05</b><div><strong>Никакой имитации</strong><br><span class="muted">Нельзя заменять серверную обработку и хранение данных визуальной имитацией на JavaScript.</span></div></div>
+        <div class="rule"><b>06</b><div><strong>Вы отвечаете за результат</strong><br><span class="muted">Команда должна понимать и уметь объяснить ключевые части своего проекта, в том числе код, созданный нейросетью.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">07 / Внезапные изменения</div>
+      <h2>Заказчик может изменить требования</h2>
+      <p>Во время хакатона команда получит дополнительное требование. Оно станет частью обязательной задачи. Будьте готовы адаптировать уже написанный код.</p>
+      <div class="notice"><strong>Неизвестно заранее:</strong> какое именно изменение получит ваша команда. Оно может затронуть интерфейс, структуру данных, серверную логику или пользовательские сценарии.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">08 / Финальная сдача</div>
+      <h2>Что необходимо представить</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="num">DELIVERABLE 01</div>
+          <h3>Работающий сайт</h3>
+          <p>Готовая платформа с реализованными пользовательскими сценариями и административной частью.</p>
+        </div>
+        <div class="card">
+          <div class="num">DELIVERABLE 02</div>
+          <h3>Исходный код</h3>
+          <p>Все необходимые файлы проекта, структура папок и данные для запуска.</p>
+        </div>
+        <div class="card">
+          <div class="num">DELIVERABLE 03</div>
+          <h3>Инструкция по запуску</h3>
+          <p>Пошаговое описание установки и запуска проекта на другом компьютере.</p>
+        </div>
+        <div class="card">
+          <div class="num">DELIVERABLE 04</div>
+          <h3>Защита проекта</h3>
+          <p>Демонстрация работы сайта и объяснение ключевых технических решений команды.</p>
+        </div>
+      </div>
+      <div class="notice"><strong>Финальная проверка:</strong> проект должен запускаться и работать не только на компьютере разработчика. Будьте готовы продемонстрировать основные сценарии без предварительной подготовки данных вручную.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>FESTIVAL HUB</strong>
+    Сделайте не просто сайт. Сделайте продукт, которым можно пользоваться.
+    <p class="muted">Ваш код. Ваши решения. Ваша ответственность за результат.</p>
+  </div>
+</footer>
+</body>
+</html>
